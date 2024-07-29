@@ -12,14 +12,12 @@ export class WebsocketService {
 
   constructor() {
     this.endpoint$.subscribe(endpoint => {
-      endpoint = "wss://logtail.frigg.be/"
       console.log("Connecting to: " + endpoint);
-      this.connect(endpoint);
+      //this.connect(endpoint);
     });
   }
 
   public connect(url: string): Subject<any> {
-    url = "wss://logtail.frigg.be/"
     console.log("Websocket endpoint to connect to: " + url  )
     if (this.socket) {
       this.socket.close();
@@ -29,7 +27,6 @@ export class WebsocketService {
   }
 
   private create(url: string): Subject<any> {
-    url = "wss://logtail.frigg.be/"
     this.socket = new WebSocket(url);
 
     const observable = new Observable(observer => {
@@ -51,7 +48,6 @@ export class WebsocketService {
   }
 
   public updateEndpoint(newEndpoint: string): void {
-    newEndpoint = "wss://logtail.frigg.be/"
     localStorage.setItem('update_url', newEndpoint);
     this.endpoint$.next(newEndpoint);
   }

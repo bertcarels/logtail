@@ -76,11 +76,12 @@ export class MessagesComponent implements OnInit {
     this.dataSource = new MatTableDataSource(this.logs);
   }
   private settings: SettingsItem = { "update_url":"zzz"};
-
+  private endpoint = " ";
 
 
   ngOnInit(): void {
-    this.wsService.connect('ws://localhost:4000').subscribe(
+    this.endpoint = localStorage.getItem('update_url') || 'ws://default-endpoint';
+    this.wsService.connect(this.endpoint).subscribe(
       (message: string) => {
         this.logs.push(this.parseLogMessage(message));
         this.dataSource.data = this.logs;

@@ -43,6 +43,8 @@
 
 .bottom-bar {
   display: flex;
+  justify-content: space-between; /* This aligns items to both ends */
+ 
 }
 
 .search-container {
@@ -53,6 +55,11 @@
   top: 0;
   z-index: 1000;
   /*background-color: #657b83; /* Match terminal background color */
+}
+
+.settings-button-container {
+  padding-top: 10px;
+  padding-right: 10px;
 }
 
 
