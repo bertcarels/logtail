@@ -50,6 +50,7 @@
     </mat-form-field>
     </div>
     <div class="settings-button-container">
+      <mat-icon [ngClass]="status" (click)="reconnect()">{{ statusIcon }}</mat-icon>
       <button mat-fab class="mybutton" (click)="settingsClicked()">
         <mat-icon>settings</mat-icon>
       </button>  

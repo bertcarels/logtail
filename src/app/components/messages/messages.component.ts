@@ -77,10 +77,26 @@ export class MessagesComponent implements OnInit {
   }
   private settings: SettingsItem = { "update_url":"zzz"};
   private endpoint = " ";
+  status: string = 'disconnected';
+  statusIcon: string = 'link_off'; // Default icon for disconnected/error state
 
+
+
+
+  reconnect() {
+    this.wsService.reconnect();
+  }
 
   ngOnInit(): void {
     this.endpoint = localStorage.getItem('update_url') || 'ws://default-endpoint';
+
+    this.wsService.getConnectionStatus().subscribe(status => {
+      this.status = status;
+      this.statusIcon = this.getIconBasedOnStatus(status);
+    });
+
+   
+
     this.wsService.connect(this.endpoint).subscribe(
       (message: string) => {
         this.logs.push(this.parseLogMessage(message));
@@ -94,6 +110,17 @@ export class MessagesComponent implements OnInit {
         console.log('WebSocket connection closed.');
       }
     );
+  }
+
+  private getIconBasedOnStatus(status: string): string {
+    switch (status) {
+      case 'connected':
+        return 'link';
+      case 'disconnected':
+      case 'error':
+      default:
+        return 'link_off';
+    }
   }
 
   parseLogMessage(rawMessage: string): LogMessage {

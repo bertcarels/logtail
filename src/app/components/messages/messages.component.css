@@ -31,6 +31,22 @@
   border: none;
 }
 
+.connected {
+  color: #859900;
+  padding-right: 10px;
+}
+
+.disconnected {
+  color: #657b83;
+  padding-right: 10px;
+}
+
+.error {
+  color: #dc322f;
+  padding-right: 10px;
+}
+
+
 
 /* Set the styles for table cells */
 .mat-mdc-cell {
