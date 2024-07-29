@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>Settings</h2>
+
+<mat-dialog-content class="mat-typography">
+
+  <div class="new-line-fields">
+    <mat-form-field id="Url" class="form-field-song">
+      <mat-label>Websocket Url</mat-label>
+      <input matInput [type]="'text'" [(ngModel)]="data.update_url" name="url">
+    </mat-form-field>
+  </div>
+
+ 
+
+
+
+
+</mat-dialog-content>
+
+
+<mat-dialog-actions align="end">
+
+
+  <button mat-button (click)="cancelEvent(data)">CANCEL</button>
+
+  <button mat-button cdkFocusInitial (click)="updateSettings(data)">UPDATE</button>
+
+</mat-dialog-actions>

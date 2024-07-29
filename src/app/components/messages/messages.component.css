@@ -1,0 +1,174 @@
+/* Terminal Styles */
+
+
+
+.terminal {
+  background-color: #fdf6e3; /* Solarized Light background */
+  color: #657b83; /* Default text color */
+  font-family: monospace;
+  padding: 10px;
+  height: 100vh;
+  overflow-y: auto;
+  white-space: pre-wrap; /* Preserve spaces and line breaks */
+}
+
+
+
+/* Set the styles for table cells */
+.mat-cell, .mat-header-cell {
+  border-bottom: none !important; /* Remove the bottom border */
+  background-color: #1e1e1e; /* Match terminal background color */
+  color: #657b83; /* Match terminal text color */
+}
+
+.table-container {
+  width: 100%;
+  max-height: 920px !important;
+  height: 920px !important;
+  overflow: auto !important;
+  background-color: #1e1e1e; /* Terminal background color */
+  color: #ffffff; /* Text color */
+  border: none;
+}
+
+
+/* Set the styles for table cells */
+.mat-mdc-cell {
+  border-bottom-style: none !important;
+}
+
+.mat-mdc-row {
+  height: 10px !important;
+}
+
+.bottom-bar {
+  display: flex;
+}
+
+.search-container {
+  padding-top: 10px;
+  background-color: #ffffff !important;
+  color: #657b83; /* Text color */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  /*background-color: #657b83; /* Match terminal background color */
+}
+
+
+.mdc-text-field {
+  background-color: #ffffff !important;
+  color: #657b83; /* Text color */
+  padding-left: 10px;
+  height: 80px;
+}
+
+
+.mdc-form-field {
+  background-color: #ffffff !important;
+  color: #657b83; /* Text color */
+  padding-left: 10px;
+  height: 80px;
+}
+
+
+.search-field {
+  background-color: #ffffff !important;
+  color: #657b83; /* Text color */
+  padding-left: 10px;
+  height: 80px;
+}
+
+.message {
+ /* display: flex; /* Use flexbox for alignment */
+  margin-bottom: 5px; /* Add space between messages */
+  color: #657b83;
+}
+
+.timestamp {
+  color: #859900; /* Solarized green */
+  width: 200px; /* Fixed width for alignment */
+  padding-right: 5px; /* Space between timestamp and severity */
+  
+}
+
+.severity {
+  width: 60px; /* Fixed width for alignment */
+  padding-right: 10px; /* Space between severity and message */
+  text-align: left;
+}
+
+.severity span {
+  padding: 0 5px; /* Space inside the background */
+}
+
+
+.message-text {
+ /* flex: 1; /* Take remaining space */
+  text-align: left;
+  color: #657b83;
+}
+
+.timestamp {
+  color: #859900; /* Solarized green */
+  width: auto;
+}
+
+
+.loglevel {
+  width: auto;
+}
+
+
+.host {
+  width: auto;
+  color: #657b83;
+}
+
+.debug  {
+  color: #268bd2;
+  
+}
+
+.info {
+  color: #859900;
+  
+}
+
+.notice {
+  color: #2aa198;
+  
+}
+
+.warning {
+  color: #b58900;
+ 
+}
+
+.err {
+  color: #dc322f;
+  font-weight: bold;
+  
+}
+
+.crit {
+  color: white;
+  background-color: #dc322f !important;
+}
+
+.alert {
+  color: #6c71c4;
+  
+}
+
+/*
+<color name="yellow"                      value="#b58900"/>
+<color name="orange"                      value="#cb4b16"/>
+<color name="red"                         value="#dc322f"/>
+<color name="magenta"                     value="#d33682"/>
+<color name="violet"                      value="#6c71c4"/>
+<color name="blue"                        value="#268bd2"/>
+<color name="cyan"                        value="#2aa198"/>
+<color name="green"                       value="#859900"/>
+
+*/

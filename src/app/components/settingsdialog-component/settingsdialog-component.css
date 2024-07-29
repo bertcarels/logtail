@@ -1,0 +1,106 @@
+
+
+.form-field-song {
+    width: 600px;
+  }  
+  
+  .form-field-url {
+    width: 1100px;
+    margin: 0px 16px 16px 0px;
+  }  
+  
+  
+  .form-field-search {
+    width: 55px !important;
+    margin: 10px 16px 16px 16px;
+    align-content: center;
+  }  
+  
+  
+  .form-field-icon {
+    width: 55px !important;
+    margin: 0px 16px 0px 0px;
+  }  
+  
+  
+  .newplaylistimg {
+    max-width: 55px!important; /* Adjust the width as needed */
+    max-height: 55px !important; /* Maintain aspect ratio */
+    margin: 0px 16px 0px 0px;
+  }
+    
+  
+  mat-form-field input {
+    background-color: transparent !important; /* Set the background color to transparent */
+  }
+  
+  
+  mat-dialog-actions {
+    display: flex;
+    justify-content: space-between; /* Distribute items along the main axis with equal space between them */
+  }
+  
+  .actions-wrapper {
+    margin-right: 16px; /* Adjust as needed to match the spacing of the dialog content */
+    margin-left: 16px; /* Adjust as needed to match the spacing of the dialog content */
+    
+  }
+  
+  left-side,
+  right-side {
+      display: flex;
+      align-items: center; /* Vertically center the contents */
+  }
+  
+  
+  spacer {
+      flex-grow: 1; /* Allow the spacer to take up all available space */
+  }
+  
+  
+    #Filename {
+      min-width: 750px;
+    }    
+    
+    #Origin {
+      min-width: 350px;
+    }      
+  
+  
+    #startDatum {
+      min-width: 300px;
+    }      
+  
+  
+    #eindDatum {
+      min-width: 300px;
+    }      
+  
+    #startTijd {
+      min-width: 300px;
+    }      
+  
+  
+    #eindTijd {
+      min-width: 300px;
+    }    
+  
+    #Duur {
+      min-width: 300px;
+    }      
+  
+  
+  
+    .new-line-fields {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    
+    .new-line-fields mat-form-field {
+  
+       /* Force each field to take the full width of the container  flex-basis: 100%;   */
+    }  
+  
+    input[type=checkbox].disabled {
+      opacity: o !important;
+    }

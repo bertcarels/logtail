@@ -1,0 +1,42 @@
+/* app.component.css */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  
+  .header {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  .footer {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  .content {
+    flex: 1;
+    overflow: auto;
+  }
+  
+  .log-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .log-area {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: none;
+    font-family: monospace;
+    font-size: 14px;
+  }
+  

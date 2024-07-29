@@ -1,0 +1,59 @@
+<!---div class="terminal">
+  <div *ngFor="let message of messages" class="message" [innerHTML]="message"></div>
+</div  -->
+
+
+
+<!-- app-messages.component.html -->
+
+<mat-card>
+  <div class="table-container mat-elevation-z8" #tableContainer>
+    <table mat-table [dataSource]="dataSource" matSort>
+
+      <!-- Timestamp Column -->
+      <ng-container matColumnDef="timestamp" >
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Timestamp </th>
+        <td mat-cell *matCellDef="let message" class="timestamp"> {{message.timestamp | customDate }} </td>
+      </ng-container>
+
+      <!-- Host Column -->
+      <ng-container matColumnDef="host" >
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Host </th>
+        <td mat-cell *matCellDef="let message" class="host"> {{message.host}} </td>
+      </ng-container>
+
+      <!-- Log Level Column -->
+      <ng-container matColumnDef="logLevel" >
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Log Level </th>
+        <td mat-cell *matCellDef="let message" class="loglevel" [ngClass]="getLogLevelClass(message.logLevel)"> {{getLogLevelLabel(message.logLevel) | uppercase }} </td>
+      </ng-container>
+
+      <!-- Message Column -->
+      <ng-container matColumnDef="message" >
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Message </th>
+        <td mat-cell *matCellDef="let message" class="message"> {{message.message}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" ></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <!--mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" showFirstLastButtons></mat-paginator-->
+  </div>
+</mat-card>
+<mat-card>
+  <div class="bottom-bar">
+  <div class="search-container">
+    <mat-form-field class="search-field" appearance="outline">
+      <mat-label class="search-field">Search logs</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Search" class="search-field">
+    </mat-form-field>
+    </div>
+    <div class="settings-button-container">
+      <button mat-fab class="mybutton" (click)="settingsClicked()">
+        <mat-icon>settings</mat-icon>
+      </button>  
+    </div>
+  </div>
+
+</mat-card> 
