@@ -11,7 +11,7 @@ pages:
   - npm install
   - ng build
   - mkdir -p public
-  - mv dist/angular/browser/* public/
+  - mv dist/websocket-client/browser/* public/
   - cd public
   - ls -latR
   artifacts:
