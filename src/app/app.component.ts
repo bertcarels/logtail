@@ -11,5 +11,5 @@ import { MessagesComponent } from './components/messages/messages.component';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'websocket-client';
+  title = 'LogViewer';
 }
