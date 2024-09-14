@@ -7,6 +7,7 @@ import { WebsocketService } from '../../services/websocket.service';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 
+
 import { MatTableModule } from '@angular/material/table';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -58,6 +59,13 @@ export interface LogMessage {
   encapsulation: ViewEncapsulation.None
 })
 export class MessagesComponent implements OnInit {
+
+  messages: any[] = [];
+  isConnected: boolean = false;
+  private messagesSubscription: Subscription = new Subscription();
+  private connectionStatusSubscription: Subscription = new Subscription();
+
+
   displayedColumns: string[] = ['timestamp', 'host', 'logLevel', 'message'];
   dataSource: MatTableDataSource<LogMessage>;
 
@@ -84,30 +92,31 @@ export class MessagesComponent implements OnInit {
 
 
   reconnect() {
-    this.wsService.reconnect();
+   
+
+
   }
 
   ngOnInit(): void {
     this.endpoint = localStorage.getItem('update_url') || 'ws://default-endpoint';
 
-    this.wsService.getConnectionStatus().subscribe(status => {
-      this.status = status;
-      this.statusIcon = this.getIconBasedOnStatus(status);
-    });
-
-   
-
-    this.wsService.connect(this.endpoint).subscribe(
-      (message: string) => {
+    this.messagesSubscription = this.wsService.messages$.subscribe(
+      (message: any) => {
         this.logs.push(this.parseLogMessage(message));
         this.dataSource.data = this.logs;
         this.scrollToBottom();
-      },
-      (error) => {
-        console.error('WebSocket error:', error);
-      },
-      () => {
-        console.log('WebSocket connection closed.');
+
+        //this.messages.push(message);
+      }
+    );
+
+    // Subscribe to the connection status stream
+    this.connectionStatusSubscription = this.wsService.isConnected$.subscribe(
+      (isConnected: string) => {
+       // this.isConnected = isConnected;
+
+        this.status = isConnected;
+        this.statusIcon = this.getIconBasedOnStatus(this.status);
       }
     );
   }
@@ -123,9 +132,10 @@ export class MessagesComponent implements OnInit {
     }
   }
 
-  parseLogMessage(rawMessage: string): LogMessage {
-    const messageObj = JSON.parse(rawMessage);
-    return {
+  parseLogMessage(rawMessage: any): LogMessage {
+   // const messageObj = JSON.parse(rawMessage);
+   const messageObj = rawMessage;
+   return {
       timestamp: new Date(messageObj.timestamp * 1000).toISOString(),
       host: messageObj.tags.hostname,
       logLevel: messageObj.tags.severity,

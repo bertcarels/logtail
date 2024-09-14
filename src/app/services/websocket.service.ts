@@ -1,75 +1,80 @@
 import { Injectable } from '@angular/core';
 import { Observable, Subject, BehaviorSubject } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
+import { retryWhen, delay, tap, switchMap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class WebsocketService {
-  private socket?: WebSocket;
-  private subject?: Subject<any>;
-  private endpoint$ = new BehaviorSubject<string>(localStorage.getItem('update_url') || 'ws://default-endpoint');
-  private connectionStatus$ = new BehaviorSubject<string>('disconnected');
+  private socket$: WebSocketSubject<any> | undefined;
+  private messagesSubject: Subject<any> = new Subject<any>();
+  public messages$: Observable<any> = this.messagesSubject.asObservable();
+
+  private isConnectedSubject: BehaviorSubject<string> = new BehaviorSubject<string>("disconnected");
+  public isConnected$: Observable<string> = this.isConnectedSubject.asObservable();
+
+  // URL as a BehaviorSubject for dynamic updates
+  private readonly url$: BehaviorSubject<string> = new BehaviorSubject<string>(
+    localStorage.getItem('update_url') || 'ws://default-endpoint'
+  );
 
   constructor() {
-    this.endpoint$.subscribe(endpoint => {
-      console.log("Connecting to: " + endpoint);
-    //this.connect(endpoint);
+    this.url$.subscribe(url => {
+      this.connect(url);  // Initiate connection on URL change
     });
   }
 
-  public connect(url: string): Subject<any> {
-    console.log("Websocket endpoint to connect to: " + url  );
-    if (this.socket) {
-      this.socket.close();
+  // Method to update the WebSocket URL
+  public updateUrl(newUrl: string) {
+    this.url$.next(newUrl);  // Update the BehaviorSubject, triggering a reconnect
+  }
+
+  private connect(url: string) {
+    if (this.socket$) {
+      this.socket$.complete();  // Close any existing connection before opening a new one
     }
-    this.subject = this.create(url);
-    return this.subject;
-  }
 
-  private create(url: string): Subject<any> {
-    this.socket = new WebSocket(url);
+    this.socket$ = webSocket(url);
 
-    const observable = new Observable(observer => {
-      this.socket!.onopen = () => {
-        this.connectionStatus$.next('connected');
-      };
-      this.socket!.onmessage = (event) => observer.next(event.data);
-      this.socket!.onerror = (event) => {
-        this.connectionStatus$.next('error');
-        observer.error(event);
-      };
-      this.socket!.onclose = (event) => {
-        this.connectionStatus$.next('disconnected');
-        observer.complete();
-        console.log("WebSocket connection closed.");
-      };
-      return () => this.socket?.close();
-    });
-
-    const observer = {
-      next: (data: Object) => {
-        if (this.socket?.readyState === WebSocket.OPEN) {
-          this.connectionStatus$.next('connected');
-          this.socket.send(JSON.stringify(data));
+    this.socket$
+    .pipe(
+      retryWhen(errors => {
+        console.log('WebSocket error, retrying in 3 seconds...');
+        return errors.pipe(
+          delay(3000),  // Wait 3 seconds before retrying
+          tap(() => this.isConnectedSubject.next("error"))
+        );
+      })
+    )
+      .subscribe({
+        next: (message) => {
+          console.error('WebSocket data received:');
+          this.messagesSubject.next(message);
+          this.isConnectedSubject.next("connected");
+        },
+        error: (err) => {
+          console.error('WebSocket error:', err);
+          this.isConnectedSubject.next("error");
+        },
+        complete: () => {
+          console.log('WebSocket connection closed');
+          this.isConnectedSubject.next("disconnected");
         }
-      }
-    };
-
-    return Subject.create(observer, observable);
+      });
   }
 
-  public updateEndpoint(newEndpoint: string): void {
-    localStorage.setItem('update_url', newEndpoint);
-    this.endpoint$.next(newEndpoint);
+  public sendMessage(msg: any) {
+    if (this.socket$) {
+      this.socket$.next(msg);
+    } else {
+      console.error('WebSocket connection is closed');
+    }
   }
 
-  public getConnectionStatus(): Observable<string> {
-    return this.connectionStatus$.asObservable();
-  }
-
-  public reconnect(): void {
-    const endpoint = this.endpoint$.value;
-    this.connect(endpoint);
+  public closeConnection() {
+    if (this.socket$) {
+      this.socket$.complete();  // Properly close the WebSocket connection
+    }
   }
 }

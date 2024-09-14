@@ -60,7 +60,7 @@ export class SettingsDialog {
   updateSettings(data: any) {
     console.log(' update clicked - ');
    // this.calcBeforeServiceCall(data);
-   this.websocketService.updateEndpoint(data.update_url);
+   this.websocketService.updateUrl(data.update_url);
    this.dialogRef.close(data);
 
 
